@@ -1,0 +1,81 @@
+/* src/App.css */
+
+/* ข้อ 3: เปลี่ยนสีพื้นหลังของเว็บ */
+body, .app-container {
+  background-color: #f0f4f8; 
+}
+
+/* ข้อ 4: เปลี่ยนสีการ์ดสินค้า */
+.product-card {
+  background-color: #ffffff; 
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  position: relative;
+  
+  /* เพิ่มตรงนี้: บังคับให้การ์ดใช้ Flexbox และยืดสูง 100% เท่ากันในแถว */
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+}
+
+/* เพิ่มตรงนี้: ล็อคขนาดช่องใส่รูปภาพให้สูงเท่ากันทุกการ์ด */
+.image-placeholder {
+  width: 100%;
+  height: 200px;      /* ล็อคความสูงของรูปภาพไว้ที่ 200px */
+  overflow: hidden;   /* ถ้ารูปใหญ่เกินให้ตัดขอบ ไม่ให้ดันการ์ดเบี้ยว */
+  background-color: #f5f5f5;
+}
+
+/* เพิ่มตรงนี้: จัดข้อความข้างในและดึงให้ส่วนที่เหลือยืดขยายเท่ากัน */
+.card-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;       /* ยืดพื้นที่ว่างให้การ์ดเท่ากัน */
+}
+
+/* สไตล์ตกแต่งเพิ่มเติมสำหรับข้อความ ป้ายกำกับต่างๆ */
+.badge.bestseller {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ff4d4f; 
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+.status.ready {
+  display: inline-block;
+  margin-top: auto;   /* ดันป้ายสถานะไปอยู่ล่างสุดของการ์ดเท่ากันหมด */
+  background-color: #52c41a; 
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  width: fit-content;
+}
+
+.status.out-of-stock {
+  display: inline-block;
+  margin-top: auto;   /* ดันป้ายสถานะไปอยู่ล่างสุดของการ์ดเท่ากันหมด */
+  background-color: #bfbfbf;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  width: fit-content;
+} 
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;           
+  padding: 30px;       
+  max-width: 1200px;   
+  margin: 0 auto;      
+}
